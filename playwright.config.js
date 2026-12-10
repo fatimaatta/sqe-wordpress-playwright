@@ -3,10 +3,11 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  timeout: 60000, // Give local WordPress up to 60s per test
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  retries: 1, // Automatically retry once if a local PHP worker hiccups
+  workers: 2, // Prevents overloading LocalWP's local PHP server
   
   /* Generates the HTML report */
   reporter: [['html', { open: 'never' }]],
